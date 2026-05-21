@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #18255c;
+    --bg-deep: #121d4a;
+    --surface: rgba(255, 255, 255, 0.05);
+    --surface2: rgba(255, 255, 255, 0.09);
+    --surface3: rgba(0, 0, 0, 0.18);
+    --border: rgba(255, 255, 255, 0.1);
+    --border2: rgba(255, 255, 255, 0.18);
+    --accent: oklch(0.68 0.18 32);
+    --accent2: oklch(0.68 0.18 32 / 0.15);
+    --accent-bright: oklch(0.78 0.2 32);
+    --teal: oklch(0.72 0.13 195);
+    --teal2: oklch(0.72 0.13 195 / 0.15);
+    --green: oklch(0.78 0.16 145);
+    --amber: oklch(0.82 0.17 75);
+    --blue: oklch(0.72 0.15 245);
+    --red: oklch(0.65 0.22 18);
+    --red2: oklch(0.65 0.22 18 / 0.15);
+    --text: rgba(255, 255, 255, 0.92);
+    --text2: rgba(255, 255, 255, 0.6);
+    --text3: rgba(255, 255, 255, 0.35);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border2);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+  }
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0.8);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes orb {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(30px, -20px);
+  }
+  66% {
+    transform: translate(-20px, 15px);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.fade-in {
+  animation: fadeIn 0.35s ease both;
+}
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+.animate-ripple {
+  animation: ripple 2s ease-out infinite;
+}
+.animate-orb {
+  animation: orb 12s ease-in-out infinite;
+}
+.animate-orb-rev {
+  animation: orb 16s ease-in-out infinite reverse;
+}
